@@ -1,2 +1,4 @@
-# QMantis-US18
-US Market daily pre-market predictions 
+# QMantis-US18 - Forward-Test Audit Ledger
+US Market daily pre-market predictions  
+
+Purpose & Verification Protocol: This repository serves as an immutable, cryptographically timestamped forward-testing ledger for the frozen QMantis quantum-inspired regime gating and directional signal engine. To guarantee zero hindsight bias and full audit transparency for institutional evaluators, every trading session follows a strict two-commit protocol: Pre-Market Freeze Commit (*_frozen.csv): Committed and pushed prior to the exchange opening bell (before 9:30 AM ET for NYSE/Nasdaq). The Git commit timestamp verifies that all model states, regime gates, and actions were locked strictly using t-1 daily market data. Post-Close Validation Commit (*_validated.csv & *_Classical_Benchmark_.csv): Committed after official exchange settlement. Pre-market _frozen.csv files are never edited, overwritten, or amended after market open; validation scores and offline classical ML benchmarks are logged as separate files
