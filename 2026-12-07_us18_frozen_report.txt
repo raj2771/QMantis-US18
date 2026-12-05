@@ -1,0 +1,43 @@
+QMANTIS DAILY PRE-MARKET OVERLAY | 2026-12-07 | us18_frozen
+Window: 1Y Walk-Forward (197 IS / 47 OOS) | Step 1 Veto: OOS MSE >= 0.25 | Step 2 Gate: 54.0% (P_Up >= 0.54 LONG / <= 0.46 SHORT)
+
+============================================================================
+  [OK] MACRO REGIME STATUS: NORMAL (NO SYSTEMIC KILL-SWITCH)
+  Universe Hard Veto Ratio: 7/18 (38.9% <= 50.0% Threshold)
+  Desk Advisory: Evaluate individual tickers per 2-Step Gate below.
+============================================================================
+
+QUICK BUCKET SUMMARY:
+  - PASS + LONG (1):           CAT
+  - PASS + SHORT (1):          AAPL
+  - PASS + CASH LOW CONF (9): WMT, ORCL, MSFT, AMZN, META, XOM, IWM, UNH, UUP
+  - HARD VETO (7):            JPM, NVDA, TSLA, AMD, GOOGL, GLD, TLT
+
+QUANT ORTHOGONALITY CHECK (OOS MSE vs. Trailing 5-Day Volatility, Strict t-1):
+  - Cross-Sectional Spearman Corr: rho(OOS_MSE, ATR_5d%) = -0.08 | rho(OOS_MSE, RV_5d) = +0.11 (Median ATR_5d = 2.66%)
+  - Quiet Vetoes (HARD VETO w/ ATR_5d < Median): JPM, GLD, TLT
+  - High-Vol Passes (PASS w/ ATR_5d >= Median):  ORCL, MSFT, AMZN, META, CAT
+
+TICKER-BY-TICKER 2-STEP TABLE:
+Ticker   OOS_MSE  ATR5d%   RV5d% Step1_Gate   P(UP)  DirConf Macro_Adj_Action         Vol_Ortho                 
+------------------------------------------------------------------------------------------------------------------
+AAPL      0.2480   1.71%    8.5% PASS        0.4504   54.96% SHORT                    ALIGNED                   
+JPM       0.2511   1.78%   12.6% HARD VETO     N/A     N/A   CASH (HARD VETO)         ORTHOGONAL (Quiet Veto)   
+WMT       0.2429   2.25%   19.4% PASS        0.4953   50.47% CASH (LOW CONF)          ALIGNED                   
+ORCL      0.2490   6.30%   77.4% PASS        0.4928   50.72% CASH (LOW CONF)          ORTHOGONAL (High-Vol Pass)
+MSFT      0.2473   3.00%   23.4% PASS        0.4960   50.40% CASH (LOW CONF)          ORTHOGONAL (High-Vol Pass)
+NVDA      0.2646   5.98%   67.5% HARD VETO     N/A     N/A   CASH (HARD VETO)         ALIGNED                   
+AMZN      0.2415   3.10%   25.2% PASS        0.4863   51.37% CASH (LOW CONF)          ORTHOGONAL (High-Vol Pass)
+TSLA      0.2506   3.45%   42.0% HARD VETO     N/A     N/A   CASH (HARD VETO)         ALIGNED                   
+AMD       0.2527   6.84%  105.6% HARD VETO     N/A     N/A   CASH (HARD VETO)         ALIGNED                   
+META      0.2390   3.48%   30.1% PASS        0.5016   50.16% CASH (LOW CONF)          ORTHOGONAL (High-Vol Pass)
+GOOGL     0.2502   3.63%   62.9% HARD VETO     N/A     N/A   CASH (HARD VETO)         ALIGNED                   
+XOM       0.2460   1.90%   11.8% PASS        0.5310   53.10% CASH (LOW CONF)          ALIGNED                   
+GLD       0.3173   1.87%   19.8% HARD VETO     N/A     N/A   CASH (HARD VETO)         ORTHOGONAL (Quiet Veto)   
+TLT       0.2790   1.01%   17.1% HARD VETO     N/A     N/A   CASH (HARD VETO)         ORTHOGONAL (Quiet Veto)   
+IWM       0.2495   1.22%    7.0% PASS        0.4948   50.52% CASH (LOW CONF)          ALIGNED                   
+UNH       0.2439   2.32%   22.4% PASS        0.4866   51.34% CASH (LOW CONF)          ALIGNED                   
+CAT       0.2494   3.10%   30.7% PASS        0.5467   54.67% LONG                     ORTHOGONAL (High-Vol Pass)
+UUP       0.2500   0.34%    2.9% PASS        0.5001   50.01% CASH (LOW CONF)          ALIGNED                   
+
+Note: P(UP) < 0.46 triggers SHORT; DirConf shows directional confidence (1 - P(UP) for SHORT, P(UP) for LONG). RV5d% and ATR5d% use strictly t-1 closes.
