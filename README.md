@@ -25,3 +25,8 @@ This repository serves as an append-only, Git-timestamped forward-testing ledger
 ---
 
 *Disclaimer: QMantis Consulting LLP is a B2B quantitative software and analytics provider—not a registered investment adviser, broker-dealer, or commodity trading advisor. All files in this repository represent automated mathematical research outputs and simulated performance telemetry provided strictly for institutional software evaluation.*
+
+---
+
+## Operational & Audit Exception Log
+* **2026-12-23 — No-Trade / Upstream Data-Outage Skip:** Upstream Yahoo Finance (`yfinance`) daily OHLC feed returned `NaN` for the `2026-12-22` close across tickers prior to the `2026-12-23` 09:30 ET open. Session skipped (`0.00%` PnL; excluded from active session count) to preserve strict pre-market freeze integrity and unmodified audit code.
